@@ -1,1 +1,3 @@
-.products{background:#fff;padding:1rem;border-radius:8px}.err{color:#b91c1c}
+.products table{width:100%;border-collapse:collapse}
+.products th,.products td{padding:.55rem;border-bottom:1px solid #d9e2ec;text-align:left}
+header{display:flex;justify-content:space-between;align-items:center}.err{color:#b91c1c}

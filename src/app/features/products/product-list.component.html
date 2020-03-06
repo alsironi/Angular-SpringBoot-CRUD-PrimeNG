@@ -1,8 +1,23 @@
 <section class='products'>
-  <h2>Products</h2>
+  <header>
+    <h2>Products</h2>
+    <button type='button' (click)='reload()'>Refresh</button>
+  </header>
   <p *ngIf='loading'>Loading…</p>
   <p class='err' *ngIf='error'>{{ error }}</p>
-  <ul>
-    <li *ngFor='let p of products'>{{ p.name }} — {{ p.price | number:'1.2-2' }}</li>
-  </ul>
+  <table *ngIf='!loading'>
+    <thead>
+      <tr><th>ID</th><th>Name</th><th>SKU</th><th>Price</th><th>Stock</th><th>Active</th></tr>
+    </thead>
+    <tbody>
+      <tr *ngFor='let p of products'>
+        <td>{{ p.id }}</td>
+        <td>{{ p.name }}</td>
+        <td>{{ p.sku || '—' }}</td>
+        <td>{{ p.price | number:'1.2-2' }}</td>
+        <td>{{ p.stock }}</td>
+        <td>{{ p.active ? 'Yes' : 'No' }}</td>
+      </tr>
+    </tbody>
+  </table>
 </section>
