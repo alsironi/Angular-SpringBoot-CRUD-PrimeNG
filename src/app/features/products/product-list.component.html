@@ -7,7 +7,7 @@
   <p class='err' *ngIf='error'>{{ error }}</p>
   <table *ngIf='!loading'>
     <thead>
-      <tr><th>ID</th><th>Name</th><th>SKU</th><th>Price</th><th>Stock</th><th>Active</th></tr>
+      <tr><th>ID</th><th>Name</th><th>SKU</th><th>Price</th><th>Stock</th><th>Active</th><th></th></tr>
     </thead>
     <tbody>
       <tr *ngFor='let p of products'>
@@ -17,6 +17,7 @@
         <td>{{ p.price | number:'1.2-2' }}</td>
         <td>{{ p.stock }}</td>
         <td>{{ p.active ? 'Yes' : 'No' }}</td>
+        <td><button type='button' (click)='remove(p.id)'>Delete</button></td>
       </tr>
     </tbody>
   </table>

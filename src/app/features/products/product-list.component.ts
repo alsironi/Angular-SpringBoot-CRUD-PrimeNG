@@ -32,4 +32,11 @@ export class ProductListComponent implements OnInit {
       }
     });
   }
+
+  remove(id: number): void {
+    this.api.delete(id).subscribe({
+      next: () => this.reload(),
+      error: () => (this.error = 'Delete failed')
+    });
+  }
 }
