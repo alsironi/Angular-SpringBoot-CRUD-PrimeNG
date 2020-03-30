@@ -1,3 +1,4 @@
 .products table{width:100%;border-collapse:collapse}
 .products th,.products td{padding:.55rem;border-bottom:1px solid #d9e2ec;text-align:left}
 header{display:flex;justify-content:space-between;align-items:center}.err{color:#b91c1c}
+.create{display:grid;gap:.5rem;max-width:420px;margin-top:1.25rem}

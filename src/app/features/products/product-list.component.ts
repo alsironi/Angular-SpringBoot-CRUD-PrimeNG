@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { Product } from '../../core/models/product.model';
+import { Product, ProductPayload } from '../../core/models/product.model';
 import { ProductService } from '../../core/services/product.service';
 
 @Component({
@@ -10,26 +10,36 @@ import { ProductService } from '../../core/services/product.service';
 export class ProductListComponent implements OnInit {
   products: Product[] = [];
   loading = false;
+  saving = false;
   error = '';
+  draft: ProductPayload = {
+    name: '', description: '', price: 0, stock: 0, active: true, category: '', sku: ''
+  };
 
   constructor(private readonly api: ProductService) {}
 
-  ngOnInit(): void {
-    this.reload();
-  }
+  ngOnInit(): void { this.reload(); }
 
   reload(): void {
     this.loading = true;
     this.error = '';
     this.api.getAll().subscribe({
-      next: (items) => {
-        this.products = items;
-        this.loading = false;
+      next: (items) => { this.products = items; this.loading = false; },
+      error: () => { this.error = 'Unable to load products from Spring Boot API'; this.loading = false; }
+    });
+  }
+
+  create(): void {
+    if (this.saving) return;
+    if (!this.draft.name.trim()) { this.error = 'Name is required'; return; }
+    this.saving = true;
+    this.api.create(this.draft).subscribe({
+      next: () => {
+        this.saving = false;
+        this.draft = { name: '', description: '', price: 0, stock: 0, active: true, category: '', sku: '' };
+        this.reload();
       },
-      error: () => {
-        this.error = 'Unable to load products from Spring Boot API';
-        this.loading = false;
-      }
+      error: () => { this.saving = false; this.error = 'Create failed'; }
     });
   }
 
