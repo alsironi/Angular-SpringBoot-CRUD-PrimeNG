@@ -1,6 +1,7 @@
 <section class='products'>
   <header>
     <h2>Products</h2>
+    <input [(ngModel)]='filter' placeholder='Filter by name or SKU' aria-label='Filter products' />
     <button type='button' (click)='reload()'>Refresh</button>
   </header>
   <p *ngIf='loading'>Loading…</p>
@@ -10,7 +11,7 @@
       <tr><th>ID</th><th>Name</th><th>SKU</th><th>Price</th><th>Stock</th><th>Active</th><th></th></tr>
     </thead>
     <tbody>
-      <tr *ngFor='let p of products'>
+      <tr *ngFor='let p of filtered()'>
         <td>{{ p.id }}</td>
         <td>{{ p.name }}</td>
         <td>{{ p.sku || '—' }}</td>

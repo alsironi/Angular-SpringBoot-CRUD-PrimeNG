@@ -12,6 +12,7 @@ export class ProductListComponent implements OnInit {
   loading = false;
   saving = false;
   error = '';
+  filter = '';
   draft: ProductPayload = {
     name: '', description: '', price: 0, stock: 0, active: true, category: '', sku: ''
   };
@@ -23,6 +24,7 @@ export class ProductListComponent implements OnInit {
   reload(): void {
     this.loading = true;
     this.error = '';
+  filter = '';
     this.api.getAll().subscribe({
       next: (items) => { this.products = items; this.loading = false; },
       error: () => { this.error = 'Unable to load products from Spring Boot API'; this.loading = false; }
@@ -41,6 +43,12 @@ export class ProductListComponent implements OnInit {
       },
       error: () => { this.saving = false; this.error = 'Create failed'; }
     });
+  }
+
+  filtered(): Product[] {
+    const q = this.filter.trim().toLowerCase();
+    if (!q) return this.products;
+    return this.products.filter((p) => p.name.toLowerCase().includes(q) || (p.sku || '').toLowerCase().includes(q));
   }
 
   remove(id: number): void {
