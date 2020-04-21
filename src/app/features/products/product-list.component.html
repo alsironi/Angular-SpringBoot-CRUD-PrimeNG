@@ -22,6 +22,7 @@
       </tr>
     </tbody>
   </table>
+  <p class='empty' *ngIf='!loading && products.length === 0'>No products yet. Create the first one.</p>
 </section>
 
 <form class='create' (ngSubmit)='create()'>
