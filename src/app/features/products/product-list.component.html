@@ -11,7 +11,7 @@
       <tr><th>ID</th><th>Name</th><th>SKU</th><th>Price</th><th>Stock</th><th>Active</th><th></th></tr>
     </thead>
     <tbody>
-      <tr *ngFor='let p of filtered()'>
+      <tr *ngFor='let p of filtered()' [class.low-stock]='p.stock < 5'>
         <td>{{ p.id }}</td>
         <td>{{ p.name }}</td>
         <td>{{ p.sku || '—' }}</td>
