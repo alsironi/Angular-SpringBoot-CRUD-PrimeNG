@@ -1,0 +1,9 @@
+<article *ngIf='product' class='detail'>
+  <h2>{{ product.name }}</h2>
+  <p>{{ product.description || 'No description' }}</p>
+  <p>SKU: {{ product.sku || '—' }}</p>
+  <p>Price: {{ product.price | number:'1.2-2' }}</p>
+  <p>Stock: {{ product.stock }}</p>
+  <p>Status: {{ product.active ? 'Active' : 'Inactive' }}</p>
+</article>
+<p class='err' *ngIf='error'>{{ error }}</p>
