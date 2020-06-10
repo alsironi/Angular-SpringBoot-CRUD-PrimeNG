@@ -13,7 +13,7 @@
     <tbody>
       <tr *ngFor='let p of filtered()' [class.low-stock]='p.stock < 5'>
         <td>{{ p.id }}</td>
-        <td>{{ p.name }}</td>
+        <td><a [routerLink]="['/products', p.id]">{{ p.name }}</a></td>
         <td>{{ p.sku || '—' }}</td>
         <td>{{ p.price | eurPrice }}</td>
         <td>{{ p.stock }}</td>
