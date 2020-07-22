@@ -4,3 +4,4 @@ header{display:flex;justify-content:space-between;align-items:center}.err{color:
 .create{display:grid;gap:.5rem;max-width:420px;margin-top:1.25rem}
 .empty{color:#627d98;padding:1rem 0}
 tr.low-stock{background:#fff7ed}
+thead th{position:sticky;top:0;background:#f0f4f8;z-index:1}
