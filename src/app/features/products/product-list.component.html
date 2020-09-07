@@ -28,6 +28,7 @@
 <form class='create' (ngSubmit)='create()'>
   <h3>New product</h3>
   <input name='name' [(ngModel)]='draft.name' placeholder='Name' required />
+  <textarea name='description' [(ngModel)]='draft.description' placeholder='Description' rows='3'></textarea>
   <input name='sku' [(ngModel)]='draft.sku' placeholder='SKU' />
   <input name='category' [(ngModel)]='draft.category' placeholder='Category' />
   <input name='price' type='number' [(ngModel)]='draft.price' placeholder='Price' />
