@@ -1,3 +1,4 @@
+import { confirmAction } from '../../shared/utils/confirm.util';
 import { Component, OnInit } from '@angular/core';
 import { Product, ProductPayload } from '../../core/models/product.model';
 import { ProductService } from '../../core/services/product.service';
@@ -52,6 +53,9 @@ export class ProductListComponent implements OnInit {
   }
 
   remove(id: number): void {
+    if (!confirmAction('Delete this product?')) {
+      return;
+    }
     this.api.delete(id).subscribe({
       next: () => this.reload(),
       error: () => (this.error = 'Delete failed')
