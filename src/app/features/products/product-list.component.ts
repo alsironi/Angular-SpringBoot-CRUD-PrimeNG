@@ -2,6 +2,7 @@ import { confirmAction } from '../../shared/utils/confirm.util';
 import { Component, OnInit } from '@angular/core';
 import { Product, ProductPayload } from '../../core/models/product.model';
 import { ProductService } from '../../core/services/product.service';
+import { LoggerService } from '../../core/services/logger.service';
 
 @Component({
   selector: 'app-product-list',
@@ -18,7 +19,10 @@ export class ProductListComponent implements OnInit {
     name: '', description: '', price: 0, stock: 0, active: true, category: '', sku: ''
   };
 
-  constructor(private readonly api: ProductService) {}
+  constructor(
+    private readonly api: ProductService,
+    private readonly logger: LoggerService
+  ) {}
 
   ngOnInit(): void { this.reload(); }
 
