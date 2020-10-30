@@ -16,7 +16,10 @@
             "tsConfig": "tsconfig.json",
             "styles": [
               "src/styles.css"
-            ]
+            ],
+            "aot": true,
+            "optimization": true,
+            "sourceMap": false
           }
         },
         "serve": {
