@@ -50,6 +50,10 @@ export class ProductListComponent implements OnInit {
     });
   }
 
+  get productCount(): number {
+    return this.filtered().length;
+  }
+
   filtered(): Product[] {
     const q = this.filter.trim().toLowerCase();
     if (!q) return this.products;
