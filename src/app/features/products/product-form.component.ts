@@ -1,0 +1,40 @@
+import { Component, EventEmitter, Input, OnChanges, Output, SimpleChanges } from '@angular/core';
+import { FormBuilder, Validators } from '@angular/forms';
+import { Product, ProductPayload } from '../../core/models/product.model';
+
+@Component({
+  selector: 'app-product-form',
+  templateUrl: './product-form.component.html',
+  styleUrls: ['./product-form.component.css']
+})
+export class ProductFormComponent implements OnChanges {
+  @Input() product: Product | null = null;
+  @Output() save = new EventEmitter<ProductPayload>();
+  @Output() cancel = new EventEmitter<void>();
+
+  form = this.fb.group({
+    name: ['', [Validators.required, Validators.minLength(2)]],
+    description: [''],
+    price: [0, [Validators.required, Validators.min(0)]],
+    stock: [0, [Validators.required, Validators.min(0)]],
+    active: [true],
+    category: [''],
+    sku: ['']
+  });
+
+  constructor(private readonly fb: FormBuilder) {}
+
+  ngOnChanges(changes: SimpleChanges): void {
+    if (changes['product'] && this.product) {
+      this.form.patchValue(this.product);
+    }
+  }
+
+  submit(): void {
+    if (this.form.invalid) {
+      this.form.markAllAsTouched();
+      return;
+    }
+    this.save.emit(this.form.getRawValue() as ProductPayload);
+  }
+}

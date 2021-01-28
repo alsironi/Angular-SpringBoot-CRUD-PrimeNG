@@ -1,7 +1,7 @@
 import { NgModule } from '@angular/core';
 import { BrowserModule } from '@angular/platform-browser';
 import { HttpClientModule } from '@angular/common/http';
-import { FormsModule } from '@angular/forms';
+import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { AppRoutingModule } from './app-routing.module';
 import { AppComponent } from './app.component';
 import { ProductListComponent }
@@ -10,7 +10,7 @@ import { ProductDetailComponent } from './features/products/product-detail.compo
 
 @NgModule({
   declarations: [AppComponent, ProductListComponent, EurPricePipe, ProductDetailComponent],
-  imports: [BrowserModule, HttpClientModule, FormsModule, AppRoutingModule],
+  imports: [BrowserModule, HttpClientModule, FormsModule, ReactiveFormsModule, AppRoutingModule],
   bootstrap: [AppComponent]
 })
 export class AppModule {}
