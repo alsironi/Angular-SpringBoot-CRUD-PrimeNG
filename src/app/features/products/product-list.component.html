@@ -18,21 +18,13 @@
         <td>{{ p.price | eurPrice }}</td>
         <td>{{ p.stock }}</td>
         <td>{{ p.active ? 'Yes' : 'No' }}</td>
-        <td><button type='button' (click)='remove(p.id)'>Delete</button></td>
+        <td>
+          <button type='button' (click)='edit(p)'>Edit</button>
+          <button type='button' (click)='remove(p.id)'>Delete</button>
+        </td>
       </tr>
     </tbody>
   </table>
   <p class='empty' *ngIf='!loading && products.length === 0'>No products yet. Create the first one.</p>
+  <app-product-form [product]='selected' (save)='onSave($event)' (cancel)='clearSelection()'></app-product-form>
 </section>
-
-<form class='create' (ngSubmit)='create()'>
-  <h3>New product</h3>
-  <input name='name' [(ngModel)]='draft.name' placeholder='Name' required />
-  <textarea name='description' [(ngModel)]='draft.description' placeholder='Description' rows='3'></textarea>
-  <input name='sku' [(ngModel)]='draft.sku' placeholder='SKU' />
-  <input name='category' [(ngModel)]='draft.category' placeholder='Category' />
-  <input name='price' type='number' [(ngModel)]='draft.price' placeholder='Price' />
-  <input name='stock' type='number' [(ngModel)]='draft.stock' placeholder='Stock' />
-  <label><input type='checkbox' name='active' [(ngModel)]='draft.active' /> Active</label>
-  <button type='submit' [disabled]='saving'>{{ saving ? 'Saving…' : 'Create' }}</button>
-</form>
