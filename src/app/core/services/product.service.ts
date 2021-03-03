@@ -1,5 +1,5 @@
 import { Injectable } from '@angular/core';
-import { HttpClient } from '@angular/common/http';
+import { HttpClient, HttpParams } from '@angular/common/http';
 import { Observable } from 'rxjs';
 import { environment } from '../../../environments/environment';
 import { Product, ProductPayload } from '../models/product.model';
@@ -10,8 +10,12 @@ export class ProductService {
 
   constructor(private readonly http: HttpClient) {}
 
-  getAll(): Observable<Product[]> {
-    return this.http.get<Product[]>(this.url);
+  getAll(search?: string): Observable<Product[]> {
+    let params = new HttpParams();
+    if (search?.trim()) {
+      params = params.set('q', search.trim());
+    }
+    return this.http.get<Product[]>(this.url, { params });
   }
 
   getById(id: number): Observable<Product> {
