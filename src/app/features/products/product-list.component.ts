@@ -1,4 +1,6 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnDestroy, OnInit } from '@angular/core';
+import { Subject } from 'rxjs';
+import { debounceTime, distinctUntilChanged, switchMap, takeUntil } from 'rxjs/operators';
 import { Product, ProductPayload } from '../../core/models/product.model';
 import { LoggerService } from '../../core/services/logger.service';
 import { ProductService } from '../../core/services/product.service';
@@ -9,7 +11,7 @@ import { confirmAction } from '../../shared/utils/confirm.util';
   templateUrl: './product-list.component.html',
   styleUrls: ['./product-list.component.css']
 })
-export class ProductListComponent implements OnInit {
+export class ProductListComponent implements OnInit, OnDestroy {
   products: Product[] = [];
   loading = false;
   saving = false;
@@ -17,33 +19,48 @@ export class ProductListComponent implements OnInit {
   filter = '';
   selected: Product | null = null;
 
+  private readonly search$ = new Subject<string>();
+  private readonly destroy$ = new Subject<void>();
+
   constructor(
     private readonly api: ProductService,
     private readonly logger: LoggerService
   ) {}
 
-  ngOnInit(): void { this.reload(); }
-
-  get productCount(): number { return this.filtered().length; }
-
-  filtered(): Product[] {
-    const q = this.filter.trim().toLowerCase();
-    if (!q) return this.products;
-    return this.products.filter((p) => p.name.toLowerCase().includes(q) || (p.sku || '').toLowerCase().includes(q));
+  ngOnInit(): void {
+    this.search$
+      .pipe(
+        debounceTime(300),
+        distinctUntilChanged(),
+        switchMap((term) => {
+          this.loading = true;
+          this.error = '';
+          return this.api.getAll(term);
+        }),
+        takeUntil(this.destroy$)
+      )
+      .subscribe({
+        next: (items) => {
+          this.products = items;
+          this.loading = false;
+        },
+        error: () => {
+          this.error = 'Unable to load products from Spring Boot API';
+          this.loading = false;
+          this.logger.error('product.reload.failed');
+        }
+      });
+    this.search$.next('');
   }
 
-  reload(): void {
-    this.loading = true;
-    this.error = '';
-    this.api.getAll().subscribe({
-      next: (items) => { this.products = items; this.loading = false; },
-      error: () => {
-        this.error = 'Unable to load products from Spring Boot API';
-        this.loading = false;
-        this.logger.error('product.reload.failed');
-      }
-    });
+  get productCount(): number { return this.products.length; }
+
+  onSearch(term: string): void {
+    this.filter = term;
+    this.search$.next(term);
   }
+
+  reload(): void { this.search$.next(this.filter); }
 
   edit(product: Product): void { this.selected = product; }
   clearSelection(): void { this.selected = null; }
@@ -64,5 +81,10 @@ export class ProductListComponent implements OnInit {
       next: () => this.reload(),
       error: () => (this.error = 'Delete failed')
     });
+  }
+
+  ngOnDestroy(): void {
+    this.destroy$.next();
+    this.destroy$.complete();
   }
 }
