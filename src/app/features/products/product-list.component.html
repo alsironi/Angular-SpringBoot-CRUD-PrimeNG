@@ -1,7 +1,7 @@
 <section class='products'>
   <header>
     <h2>Products ({{ productCount }})</h2>
-    <input [(ngModel)]='filter' placeholder='Filter by name or SKU' aria-label='Filter products' />
+    <input [value]='filter' (input)='onSearch($any($event.target).value)' placeholder='Search products' aria-label='Search products' />
     <button type='button' (click)='reload()'>Refresh</button>
   </header>
   <p *ngIf='loading'>Loading…</p>
@@ -11,7 +11,7 @@
       <tr><th>ID</th><th>Name</th><th>SKU</th><th>Price</th><th>Stock</th><th>Active</th><th></th></tr>
     </thead>
     <tbody>
-      <tr *ngFor='let p of filtered()' [class.low-stock]='p.stock < 5'>
+      <tr *ngFor='let p of products' [class.low-stock]='p.stock < 5'>
         <td>{{ p.id }}</td>
         <td><a [routerLink]="['/products', p.id]">{{ p.name }}</a></td>
         <td>{{ p.sku || '—' }}</td>
