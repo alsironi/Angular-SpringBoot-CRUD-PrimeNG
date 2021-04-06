@@ -3,6 +3,7 @@ import { HttpClient, HttpParams } from '@angular/common/http';
 import { Observable } from 'rxjs';
 import { environment } from '../../../environments/environment';
 import { Product, ProductPayload } from '../models/product.model';
+import { Page, PageRequest } from '../../shared/models/page.model';
 
 @Injectable({ providedIn: 'root' })
 export class ProductService {
@@ -28,6 +29,15 @@ export class ProductService {
 
   update(id: number, payload: ProductPayload): Observable<Product> {
     return this.http.put<Product>(`${this.url}/${id}`, payload);
+  }
+
+  getPage(req: PageRequest, search?: string): Observable<Page<Product>> {
+    let params = new HttpParams()
+      .set('page', String(req.page))
+      .set('size', String(req.size));
+    if (req.sort) params = params.set('sort', req.sort);
+    if (search?.trim()) params = params.set('q', search.trim());
+    return this.http.get<Page<Product>>(this.url, { params });
   }
 
   delete(id: number): Observable<void> {
