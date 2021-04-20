@@ -11,11 +11,10 @@ export class ProductService {
 
   constructor(private readonly http: HttpClient) {}
 
-  getAll(search?: string): Observable<Product[]> {
+  getAll(search?: string, active?: boolean | null): Observable<Product[]> {
     let params = new HttpParams();
-    if (search?.trim()) {
-      params = params.set('q', search.trim());
-    }
+    if (search?.trim()) params = params.set('q', search.trim());
+    if (active === true || active === false) params = params.set('active', String(active));
     return this.http.get<Product[]>(this.url, { params });
   }
 
