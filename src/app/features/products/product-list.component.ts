@@ -18,6 +18,7 @@ export class ProductListComponent implements OnInit, OnDestroy {
   error = '';
   filter = '';
   selected: Product | null = null;
+  activeFilter: boolean | null = null;
 
   private readonly search$ = new Subject<string>();
   private readonly destroy$ = new Subject<void>();
@@ -35,7 +36,7 @@ export class ProductListComponent implements OnInit, OnDestroy {
         switchMap((term) => {
           this.loading = true;
           this.error = '';
-          return this.api.getAll(term);
+          return this.api.getAll(term, this.activeFilter);
         }),
         takeUntil(this.destroy$)
       )
@@ -58,6 +59,11 @@ export class ProductListComponent implements OnInit, OnDestroy {
   onSearch(term: string): void {
     this.filter = term;
     this.search$.next(term);
+  }
+
+  onActiveFilter(value: string): void {
+    this.activeFilter = value === 'all' ? null : value === 'true';
+    this.reload();
   }
 
   reload(): void { this.search$.next(this.filter); }

@@ -2,6 +2,11 @@
   <header>
     <h2>Products ({{ productCount }})</h2>
     <input [value]='filter' (input)='onSearch($any($event.target).value)' placeholder='Search products' aria-label='Search products' />
+    <select (change)='onActiveFilter($any($event.target).value)' aria-label='Filter by status'>
+      <option value='all'>All</option>
+      <option value='true'>Active</option>
+      <option value='false'>Inactive</option>
+    </select>
     <button type='button' (click)='reload()'>Refresh</button>
   </header>
   <p *ngIf='loading'>Loading…</p>
