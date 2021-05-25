@@ -1,0 +1,7 @@
+<form class='login' (ngSubmit)='submit()'>
+  <h2>Sign in</h2>
+  <input name='username' [(ngModel)]='username' placeholder='Username' required />
+  <input name='password' type='password' [(ngModel)]='password' placeholder='Password' required />
+  <p class='err' *ngIf='error'>{{ error }}</p>
+  <button type='submit'>Login</button>
+</form>

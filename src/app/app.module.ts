@@ -7,10 +7,11 @@ import { AppComponent } from './app.component';
 import { ProductListComponent } from './features/products/product-list.component';
 import { ProductDetailComponent } from './features/products/product-detail.component';
 import { ProductFormComponent } from './features/products/product-form.component';
-import { EurPricePipe } from './shared/pipes/eur-price.pipe';
+import { EurPricePipe }
+import { LoginComponent } from './features/auth/login.component'; from './shared/pipes/eur-price.pipe';
 
 @NgModule({
-  declarations: [AppComponent, ProductListComponent, ProductDetailComponent, ProductFormComponent, EurPricePipe],
+  declarations: [AppComponent, ProductListComponent, ProductDetailComponent, ProductFormComponent, EurPricePipe, LoginComponent],
   imports: [BrowserModule, HttpClientModule, FormsModule, ReactiveFormsModule, AppRoutingModule],
   bootstrap: [AppComponent]
 })
