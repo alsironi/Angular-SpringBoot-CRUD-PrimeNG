@@ -1,5 +1,6 @@
 import { Component, EventEmitter, Input, OnChanges, Output, SimpleChanges } from '@angular/core';
 import { FormBuilder, Validators } from '@angular/forms';
+import { priceNotNegative, stockInteger } from '../../shared/validators/product.validators';
 import { Product, ProductPayload } from '../../core/models/product.model';
 
 @Component({
@@ -15,8 +16,8 @@ export class ProductFormComponent implements OnChanges {
   form = this.fb.group({
     name: ['', [Validators.required, Validators.minLength(2)]],
     description: [''],
-    price: [0, [Validators.required, Validators.min(0)]],
-    stock: [0, [Validators.required, Validators.min(0)]],
+    price: [0, [Validators.required, priceNotNegative()]],
+    stock: [0, [Validators.required, stockInteger()]],
     active: [true],
     category: [''],
     sku: ['']
