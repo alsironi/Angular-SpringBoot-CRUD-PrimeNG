@@ -5,6 +5,7 @@ import { Product, ProductPayload } from '../../core/models/product.model';
 import { LoggerService } from '../../core/services/logger.service';
 import { ProductService } from '../../core/services/product.service';
 import { confirmAction } from '../../shared/utils/confirm.util';
+import { downloadCsv, toCsv } from '../../shared/utils/csv.util';
 
 @Component({
   selector: 'app-product-list',
@@ -67,6 +68,10 @@ export class ProductListComponent implements OnInit, OnDestroy {
   }
 
   reload(): void { this.search$.next(this.filter); }
+
+  exportCsv(): void {
+    downloadCsv('products.csv', toCsv(this.products as unknown as Record<string, unknown>[]));
+  }
 
   edit(product: Product): void { this.selected = product; }
   clearSelection(): void { this.selected = null; }

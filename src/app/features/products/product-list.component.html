@@ -8,6 +8,7 @@
       <option value='false'>Inactive</option>
     </select>
     <button type='button' (click)='reload()'>Refresh</button>
+    <button type='button' (click)='exportCsv()'>Export CSV</button>
   </header>
   <p *ngIf='loading'>Loading…</p>
   <p class='err' *ngIf='error'>{{ error }}</p>
