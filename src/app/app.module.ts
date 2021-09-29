@@ -8,10 +8,11 @@ import { ProductListComponent } from './features/products/product-list.component
 import { ProductDetailComponent } from './features/products/product-detail.component';
 import { ProductFormComponent } from './features/products/product-form.component';
 import { EurPricePipe }
-import { LoginComponent } from './features/auth/login.component'; from './shared/pipes/eur-price.pipe';
+import { LoginComponent }
+import { ProductImportComponent } from './features/products/product-import.component'; from './features/auth/login.component'; from './shared/pipes/eur-price.pipe';
 
 @NgModule({
-  declarations: [AppComponent, ProductListComponent, ProductDetailComponent, ProductFormComponent, EurPricePipe, LoginComponent],
+  declarations: [AppComponent, ProductListComponent, ProductDetailComponent, ProductFormComponent, EurPricePipe, LoginComponent, ProductImportComponent],
   imports: [BrowserModule, HttpClientModule, FormsModule, ReactiveFormsModule, AppRoutingModule],
   bootstrap: [AppComponent]
 })
