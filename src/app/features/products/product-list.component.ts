@@ -73,6 +73,24 @@ export class ProductListComponent implements OnInit, OnDestroy {
     downloadCsv('products.csv', toCsv(this.products as unknown as Record<string, unknown>[]));
   }
 
+  onImported(rows: string[][]): void {
+    const [, ...data] = rows;
+    data.forEach((cols) => {
+      const payload = {
+        name: cols[0] || '',
+        description: cols[1] || '',
+        price: Number(cols[2] || 0),
+        stock: Number(cols[3] || 0),
+        active: cols[4] !== 'false',
+        category: cols[5] || '',
+        sku: cols[6] || ''
+      };
+      if (payload.name) {
+        this.api.create(payload).subscribe({ next: () => this.reload() });
+      }
+    });
+  }
+
   edit(product: Product): void { this.selected = product; }
   clearSelection(): void { this.selected = null; }
 
