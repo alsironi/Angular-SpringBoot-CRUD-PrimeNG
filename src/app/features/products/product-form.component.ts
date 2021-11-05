@@ -12,6 +12,7 @@ export class ProductFormComponent implements OnChanges {
   @Input() product: Product | null = null;
   @Output() save = new EventEmitter<ProductPayload>();
   @Output() cancel = new EventEmitter<void>();
+  submitting = false;
 
   form = this.fb.group({
     name: ['', [Validators.required, Validators.minLength(2)]],
@@ -32,10 +33,13 @@ export class ProductFormComponent implements OnChanges {
   }
 
   submit(): void {
+    if (this.submitting) return;
     if (this.form.invalid) {
       this.form.markAllAsTouched();
       return;
     }
+    this.submitting = true;
     this.save.emit(this.form.getRawValue() as ProductPayload);
+    this.submitting = false;
   }
 }
