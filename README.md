@@ -1,3 +1,9 @@
 # Angular Spring Boot CRUD + PrimeNG
 
-Angular **12** · PrimeNG · Spring Boot REST
+## Current (Angular 12)
+
+- ProductFormComponent + validators
+- Debounced search / active filter
+- Auth login + JWT storage
+- CSV import/export
+- Coverage target 82%
