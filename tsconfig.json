@@ -1,13 +1,20 @@
 {
   "compilerOptions": {
-    "target": "es2015",
+    "target": "es2020",
     "module": "es2020",
     "experimentalDecorators": true,
     "moduleResolution": "node",
     "lib": [
-      "es2018",
+      "es2020",
       "dom"
     ],
-    "strict": false
+    "strict": true,
+    "forceConsistentCasingInFileNames": true,
+    "noImplicitOverride": true,
+    "noImplicitReturns": true
+  },
+  "angularCompilerOptions": {
+    "strictTemplates": true,
+    "strictInjectionParameters": true
   }
 }
