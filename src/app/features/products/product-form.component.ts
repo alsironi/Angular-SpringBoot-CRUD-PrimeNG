@@ -1,10 +1,13 @@
+import { CommonModule } from '@angular/common';
 import { Component, EventEmitter, Input, OnChanges, Output, SimpleChanges } from '@angular/core';
-import { FormBuilder, Validators } from '@angular/forms';
-import { priceNotNegative, stockInteger } from '../../shared/validators/product.validators';
+import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { Product, ProductPayload } from '../../core/models/product.model';
+import { priceNotNegative, stockInteger } from '../../shared/validators/product.validators';
 
 @Component({
   selector: 'app-product-form',
+  standalone: true,
+  imports: [CommonModule, ReactiveFormsModule],
   templateUrl: './product-form.component.html',
   styleUrls: ['./product-form.component.css']
 })
@@ -27,17 +30,12 @@ export class ProductFormComponent implements OnChanges {
   constructor(private readonly fb: FormBuilder) {}
 
   ngOnChanges(changes: SimpleChanges): void {
-    if (changes['product'] && this.product) {
-      this.form.patchValue(this.product);
-    }
+    if (changes['product'] && this.product) this.form.patchValue(this.product);
   }
 
   submit(): void {
     if (this.submitting) return;
-    if (this.form.invalid) {
-      this.form.markAllAsTouched();
-      return;
-    }
+    if (this.form.invalid) { this.form.markAllAsTouched(); return; }
     this.submitting = true;
     this.save.emit(this.form.getRawValue() as ProductPayload);
     this.submitting = false;
