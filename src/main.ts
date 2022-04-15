@@ -1,3 +1,25 @@
-import { platformBrowserDynamic } from '@angular/platform-browser-dynamic';
-import { AppModule } from './app/app.module';
-platformBrowserDynamic().bootstrapModule(AppModule).catch(err => console.error(err));
+import { importProvidersFrom } from '@angular/core';
+import { bootstrapApplication } from '@angular/platform-browser';
+import { HttpClientModule, HTTP_INTERCEPTORS } from '@angular/common/http';
+import { provideRouter } from '@angular/router';
+import { AppComponent } from './app/app.component';
+import { AuthGuard } from './app/core/guards/auth.guard';
+import { HttpErrorInterceptor } from './app/core/interceptors/http-error.interceptor';
+import { JwtInterceptor } from './app/core/interceptors/jwt.interceptor';
+import { LoginComponent } from './app/features/auth/login.component';
+import { ProductDetailComponent } from './app/features/products/product-detail.component';
+import { ProductListComponent } from './app/features/products/product-list.component';
+
+bootstrapApplication(AppComponent, {
+  providers: [
+    importProvidersFrom(HttpClientModule),
+    { provide: HTTP_INTERCEPTORS, useClass: JwtInterceptor, multi: true },
+    { provide: HTTP_INTERCEPTORS, useClass: HttpErrorInterceptor, multi: true },
+    provideRouter([
+      { path: 'login', component: LoginComponent },
+      { path: '', component: ProductListComponent, canActivate: [AuthGuard] },
+      { path: 'products/:id', component: ProductDetailComponent, canActivate: [AuthGuard] },
+      { path: '**', redirectTo: '' }
+    ])
+  ]
+}).catch((err) => console.error(err));
