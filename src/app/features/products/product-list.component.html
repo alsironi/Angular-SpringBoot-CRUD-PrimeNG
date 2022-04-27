@@ -17,7 +17,7 @@
       <tr><th>ID</th><th>Name</th><th>SKU</th><th>Price</th><th>Stock</th><th>Active</th><th></th></tr>
     </thead>
     <tbody>
-      <tr *ngFor='let p of products' [class.low-stock]='p.stock < 5'>
+      <tr *ngFor='let p of products; trackBy: trackById' [class.low-stock]='p.stock < 5'>
         <td>{{ p.id }}</td>
         <td><a [routerLink]="['/products', p.id]">{{ p.name }}</a></td>
         <td>{{ p.sku || '—' }}</td>
