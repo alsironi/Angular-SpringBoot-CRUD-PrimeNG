@@ -43,6 +43,7 @@ export class ProductListComponent implements OnInit, OnDestroy {
     this.search$.pipe(
       debounceTime(300),
       distinctUntilChanged(),
+      // switchMap cancels previous HTTP calls when the user types quickly
       switchMap((term) => {
         this.loading = true;
         this.error = '';
