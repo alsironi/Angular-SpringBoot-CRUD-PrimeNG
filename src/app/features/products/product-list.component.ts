@@ -6,6 +6,7 @@ import { Subject } from 'rxjs';
 import { debounceTime, distinctUntilChanged, switchMap, takeUntil } from 'rxjs/operators';
 import { Product, ProductPayload } from '../../core/models/product.model';
 import { LoggerService } from '../../core/services/logger.service';
+import { PermissionService } from '../../core/services/permission.service';
 import { ProductService } from '../../core/services/product.service';
 import { EurPricePipe } from '../../shared/pipes/eur-price.pipe';
 import { confirmAction } from '../../shared/utils/confirm.util';
@@ -36,7 +37,8 @@ export class ProductListComponent implements OnInit, OnDestroy {
   constructor(
     private readonly api: ProductService,
     private readonly logger: LoggerService,
-    private readonly cdr: ChangeDetectorRef
+    private readonly cdr: ChangeDetectorRef,
+    readonly permissions: PermissionService
   ) {}
 
   ngOnInit(): void {
