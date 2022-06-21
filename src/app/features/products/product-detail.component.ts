@@ -1,6 +1,8 @@
 import { CommonModule } from '@angular/common';
-import { ChangeDetectionStrategy, Component, OnInit } from '@angular/core';
+import { ChangeDetectionStrategy, Component, OnDestroy, OnInit } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
+import { Subject } from 'rxjs';
+import { takeUntil } from 'rxjs/operators';
 import { Product } from '../../core/models/product.model';
 import { ProductService } from '../../core/services/product.service';
 
@@ -12,15 +14,23 @@ import { ProductService } from '../../core/services/product.service';
   styleUrls: ['./product-detail.component.css'],
   changeDetection: ChangeDetectionStrategy.OnPush
 })
-export class ProductDetailComponent implements OnInit {
+export class ProductDetailComponent implements OnInit, OnDestroy {
   product?: Product;
   error = '';
+  private readonly destroy$ = new Subject<void>();
+
   constructor(private readonly route: ActivatedRoute, private readonly api: ProductService) {}
+
   ngOnInit(): void {
     const id = Number(this.route.snapshot.paramMap.get('id'));
-    this.api.getById(id).subscribe({
+    this.api.getById(id).pipe(takeUntil(this.destroy$)).subscribe({
       next: (product) => (this.product = product),
       error: () => (this.error = 'Product not found')
     });
+  }
+
+  ngOnDestroy(): void {
+    this.destroy$.next();
+    this.destroy$.complete();
   }
 }
