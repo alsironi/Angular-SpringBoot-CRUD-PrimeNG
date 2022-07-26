@@ -1,6 +1,6 @@
 import { Injectable } from '@angular/core';
 import { HttpClient, HttpParams } from '@angular/common/http';
-import { Observable } from 'rxjs';
+import { Observable, forkJoin } from 'rxjs';
 import { environment } from '../../../environments/environment';
 import { Product, ProductPayload } from '../models/product.model';
 import { Page, PageRequest } from '../../shared/models/page.model';
@@ -42,4 +42,9 @@ export class ProductService {
   delete(id: number): Observable<void> {
     return this.http.delete<void>(`${this.url}/${id}`);
   }
+
+  deleteMany(ids: number[]): Observable<void[]> {
+    return forkJoin(ids.map((id) => this.delete(id)));
+  }
 }
+
