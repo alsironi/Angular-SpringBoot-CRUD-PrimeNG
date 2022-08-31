@@ -13,11 +13,12 @@ import { confirmAction } from '../../shared/utils/confirm.util';
 import { downloadCsv, toCsv } from '../../shared/utils/csv.util';
 import { ProductFormComponent } from './product-form.component';
 import { ProductImportComponent } from './product-import.component';
+import { BulkActionsComponent } from './bulk-actions.component';
 
 @Component({
   selector: 'app-product-list',
   standalone: true,
-  imports: [CommonModule, FormsModule, RouterLink, EurPricePipe, ProductFormComponent, ProductImportComponent],
+  imports: [CommonModule, FormsModule, RouterLink, EurPricePipe, ProductFormComponent, ProductImportComponent, BulkActionsComponent],
   templateUrl: './product-list.component.html',
   styleUrls: ['./product-list.component.css'],
   changeDetection: ChangeDetectionStrategy.OnPush
@@ -29,6 +30,7 @@ export class ProductListComponent implements OnInit, OnDestroy {
   error = '';
   filter = '';
   selected: Product | null = null;
+  selectedIds: number[] = [];
   activeFilter: boolean | null = null;
 
   private readonly search$ = new Subject<string>();
@@ -95,6 +97,19 @@ export class ProductListComponent implements OnInit, OnDestroy {
       error: () => { this.saving = false; this.error = 'Save failed'; this.cdr.markForCheck(); }
     });
   }
+  toggleSelect(id: number): void {
+    this.selectedIds = this.selectedIds.includes(id)
+      ? this.selectedIds.filter((x) => x !== id)
+      : [...this.selectedIds, id];
+  }
+
+  removeSelected(ids: number[]): void {
+    this.api.deleteMany(ids).subscribe({
+      next: () => { this.selectedIds = []; this.reload(); },
+      error: () => { this.error = 'Bulk delete failed'; this.cdr.markForCheck(); }
+    });
+  }
+
   remove(id: number): void {
     if (!confirmAction('Delete this product?')) return;
     this.api.delete(id).subscribe({

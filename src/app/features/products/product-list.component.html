@@ -12,9 +12,10 @@
   </header>
   <p *ngIf='loading'>Loading…</p>
   <p class='err' *ngIf='error'>{{ error }}</p>
+  <app-bulk-actions [ids]='selectedIds' (remove)='removeSelected($event)'></app-bulk-actions>
   <table *ngIf='!loading'>
     <thead>
-      <tr><th>ID</th><th>Name</th><th>SKU</th><th>Price</th><th>Stock</th><th>Active</th><th></th></tr>
+      <tr><th></th><th>ID</th><th>Name</th><th>SKU</th><th>Price</th><th>Stock</th><th>Active</th><th></th></tr>
     </thead>
     <tbody>
       <tr *ngFor='let p of products; trackBy: trackById' [class.low-stock]='p.stock < 5'>
