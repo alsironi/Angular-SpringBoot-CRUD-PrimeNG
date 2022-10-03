@@ -11,6 +11,7 @@ import { ProductService } from '../../core/services/product.service';
 import { EurPricePipe } from '../../shared/pipes/eur-price.pipe';
 import { confirmAction } from '../../shared/utils/confirm.util';
 import { downloadCsv, toCsv } from '../../shared/utils/csv.util';
+import { toUserMessage } from '../../shared/utils/error-message.util';
 import { ProductFormComponent } from './product-form.component';
 import { ProductImportComponent } from './product-import.component';
 import { BulkActionsComponent } from './bulk-actions.component';
@@ -58,7 +59,7 @@ export class ProductListComponent implements OnInit, OnDestroy {
     ).subscribe({
       next: (items) => { this.products = items; this.loading = false; this.cdr.markForCheck(); },
       error: () => {
-        this.error = 'Unable to load products from Spring Boot API';
+        this.error = toUserMessage('Unable to load products from Spring Boot API');
         this.loading = false;
         this.logger.error('product.reload.failed');
         this.cdr.markForCheck();
@@ -94,7 +95,7 @@ export class ProductListComponent implements OnInit, OnDestroy {
     const req$ = this.selected ? this.api.update(this.selected.id, payload) : this.api.create(payload);
     req$.subscribe({
       next: () => { this.saving = false; this.selected = null; this.reload(); this.cdr.markForCheck(); },
-      error: () => { this.saving = false; this.error = 'Save failed'; this.cdr.markForCheck(); }
+      error: (err) => { this.saving = false; this.error = toUserMessage(err); this.cdr.markForCheck(); }
     });
   }
   toggleSelect(id: number): void {
