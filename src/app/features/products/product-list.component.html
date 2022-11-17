@@ -32,7 +32,8 @@
       </tr>
     </tbody>
   </table>
-  <p class='empty' *ngIf='!loading && products.length === 0'>No products yet. Create the first one.</p>
+  <p class='empty' *ngIf='!loading && products.length === 0 && !filter'>No products yet. Create the first one.</p>
+  <p class='empty' *ngIf='!loading && products.length === 0 && filter'>No products match “{{ filter }}”.</p>
   <app-product-import (imported)='onImported($event)'></app-product-import>
   <app-product-form [product]='selected' (save)='onSave($event)' (cancel)='clearSelection()'></app-product-form>
 </section>
