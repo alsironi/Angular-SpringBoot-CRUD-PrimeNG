@@ -6,6 +6,7 @@ import { Subject } from 'rxjs';
 import { takeUntil } from 'rxjs/operators';
 import { Product } from '../../core/models/product.model';
 import { ProductService } from '../../core/services/product.service';
+import { formatDisplayDate } from '../../shared/utils/date.util';
 
 @Component({
   selector: 'app-product-detail',
@@ -18,6 +19,7 @@ import { ProductService } from '../../core/services/product.service';
 export class ProductDetailComponent implements OnInit, OnDestroy {
   product?: Product;
   error = '';
+  formatDate = formatDisplayDate;
   private readonly destroy$ = new Subject<void>();
 
   constructor(private readonly route: ActivatedRoute, private readonly api: ProductService) {}

@@ -6,5 +6,6 @@
   <p>Price: {{ product.price | number:'1.2-2' }}</p>
   <p>Stock: {{ product.stock }}</p>
   <p>Status: {{ product.active ? 'Active' : 'Inactive' }}</p>
+  <p>Created: {{ formatDate(product.createdAt) }}</p>
 </article>
 <p class='err' *ngIf='error'>{{ error }}</p>
