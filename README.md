@@ -1,3 +1,8 @@
 # Angular Spring Boot CRUD + PrimeNG
 
-Angular **14** · standalone migration · OnPush
+## Current (Angular 14)
+
+- Standalone components + bootstrapApplication
+- OnPush + trackBy
+- JWT + AuthGuard + RoleGuard
+- Bulk actions, CI, coverage 85%

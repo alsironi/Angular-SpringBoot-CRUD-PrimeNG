@@ -1,6 +1,6 @@
 {
   "name": "angular-springboot-crud-primeng",
-  "version": "14.0.0",
+  "version": "14.1.0",
   "private": true,
   "scripts": {
     "start": "ng serve",
