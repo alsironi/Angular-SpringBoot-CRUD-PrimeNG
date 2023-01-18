@@ -1,3 +1,6 @@
+@import 'primeng/resources/themes/lara-light-blue/theme.css';
+@import 'primeng/resources/primeng.min.css';
+@import 'primeicons/primeicons.css';
 body{margin:0;font-family:Roboto,Helvetica,Arial,sans-serif;background:#f5f7fa;color:#1f2933}
 
 input,select,textarea,button{font:inherit}
