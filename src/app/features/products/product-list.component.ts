@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { ChangeDetectionStrategy, ChangeDetectorRef, Component, OnDestroy, OnInit } from '@angular/core';
+import { ChangeDetectionStrategy, Component, OnDestroy, OnInit, computed } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { RouterLink } from '@angular/router';
 import { Subject } from 'rxjs';
@@ -12,9 +12,16 @@ import { EurPricePipe } from '../../shared/pipes/eur-price.pipe';
 import { confirmAction } from '../../shared/utils/confirm.util';
 import { downloadCsv, toCsv } from '../../shared/utils/csv.util';
 import { toUserMessage } from '../../shared/utils/error-message.util';
+import { BulkActionsComponent } from './bulk-actions.component';
 import { ProductFormComponent } from './product-form.component';
 import { ProductImportComponent } from './product-import.component';
-import { BulkActionsComponent } from './bulk-actions.component';
+import {
+  errorSignal,
+  loadingSignal,
+  productCount,
+  productsSignal,
+  querySignal
+} from './product.state';
 
 @Component({
   selector: 'app-product-list',
@@ -25,14 +32,15 @@ import { BulkActionsComponent } from './bulk-actions.component';
   changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class ProductListComponent implements OnInit, OnDestroy {
-  products: Product[] = [];
-  loading = false;
+  readonly products = productsSignal;
+  readonly loading = loadingSignal;
+  readonly error = errorSignal;
+  readonly count = productCount;
+  readonly searchTerm = computed(() => querySignal());
   saving = false;
-  error = '';
-  filter = '';
   selected: Product | null = null;
-  selectedIds: number[] = [];
   activeFilter: boolean | null = null;
+  selectedIds: number[] = [];
 
   private readonly search$ = new Subject<string>();
   private readonly destroy$ = new Subject<void>();
@@ -40,7 +48,6 @@ export class ProductListComponent implements OnInit, OnDestroy {
   constructor(
     private readonly api: ProductService,
     private readonly logger: LoggerService,
-    private readonly cdr: ChangeDetectorRef,
     readonly permissions: PermissionService
   ) {}
 
@@ -48,37 +55,45 @@ export class ProductListComponent implements OnInit, OnDestroy {
     this.search$.pipe(
       debounceTime(300),
       distinctUntilChanged(),
-      // switchMap cancels previous HTTP calls when the user types quickly
       switchMap((term) => {
-        this.loading = true;
-        this.error = '';
-        this.cdr.markForCheck();
+        loadingSignal.set(true);
+        errorSignal.set('');
+        querySignal.set(term);
         return this.api.getAll(term, this.activeFilter);
       }),
       takeUntil(this.destroy$)
     ).subscribe({
-      next: (items) => { this.products = items; this.loading = false; this.cdr.markForCheck(); },
-      error: () => {
-        this.error = toUserMessage('Unable to load products from Spring Boot API');
-        this.loading = false;
+      next: (items) => { productsSignal.set(items); loadingSignal.set(false); },
+      error: (err) => {
+        errorSignal.set(toUserMessage(err));
+        loadingSignal.set(false);
         this.logger.error('product.reload.failed');
-        this.cdr.markForCheck();
       }
     });
     this.search$.next('');
   }
 
-  get productCount(): number { return this.products.length; }
   trackById(_: number, p: Product): number { return p.id; }
-  onSearch(term: string): void { this.filter = term; this.search$.next(term); }
+  onSearch(term: string): void { this.search$.next(term); }
   onActiveFilter(value: string): void {
     this.activeFilter = value === 'all' ? null : value === 'true';
     this.reload();
   }
-  reload(): void { this.search$.next(this.filter); }
+  reload(): void { this.search$.next(querySignal()); }
   edit(product: Product): void { this.selected = product; }
   clearSelection(): void { this.selected = null; }
-  exportCsv(): void { downloadCsv('products.csv', toCsv(this.products as unknown as Record<string, unknown>[])); }
+  exportCsv(): void { downloadCsv('products.csv', toCsv(this.products() as unknown as Record<string, unknown>[])); }
+  toggleSelect(id: number): void {
+    this.selectedIds = this.selectedIds.includes(id)
+      ? this.selectedIds.filter((x) => x !== id)
+      : [...this.selectedIds, id];
+  }
+  removeSelected(ids: number[]): void {
+    this.api.deleteMany(ids).subscribe({
+      next: () => { this.selectedIds = []; this.reload(); },
+      error: (err) => errorSignal.set(toUserMessage(err))
+    });
+  }
   onImported(rows: string[][]): void {
     const [, ...data] = rows;
     data.forEach((cols) => {
@@ -94,28 +109,15 @@ export class ProductListComponent implements OnInit, OnDestroy {
     this.saving = true;
     const req$ = this.selected ? this.api.update(this.selected.id, payload) : this.api.create(payload);
     req$.subscribe({
-      next: () => { this.saving = false; this.selected = null; this.reload(); this.cdr.markForCheck(); },
-      error: (err) => { this.saving = false; this.error = toUserMessage(err); this.cdr.markForCheck(); }
+      next: () => { this.saving = false; this.selected = null; this.reload(); },
+      error: (err) => { this.saving = false; errorSignal.set(toUserMessage(err)); }
     });
   }
-  toggleSelect(id: number): void {
-    this.selectedIds = this.selectedIds.includes(id)
-      ? this.selectedIds.filter((x) => x !== id)
-      : [...this.selectedIds, id];
-  }
-
-  removeSelected(ids: number[]): void {
-    this.api.deleteMany(ids).subscribe({
-      next: () => { this.selectedIds = []; this.reload(); },
-      error: () => { this.error = 'Bulk delete failed'; this.cdr.markForCheck(); }
-    });
-  }
-
   remove(id: number): void {
     if (!confirmAction('Delete this product?')) return;
     this.api.delete(id).subscribe({
       next: () => this.reload(),
-      error: () => { this.error = 'Delete failed'; this.cdr.markForCheck(); }
+      error: (err) => errorSignal.set(toUserMessage(err))
     });
   }
   ngOnDestroy(): void { this.destroy$.next(); this.destroy$.complete(); }
