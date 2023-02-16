@@ -1,7 +1,7 @@
-<section class='products'>
+<section class='products' aria-labelledby='products-title'>
   <header>
-    <h2>Products ({{ productCount }})</h2>
-    <input [value]='filter' (input)='onSearch($any($event.target).value)' placeholder='Search products' aria-label='Search products' />
+    <h2 id='products-title'>Products ({{ count() }})</h2>
+    <input [value]='searchTerm()' (input)='onSearch($any($event.target).value)' placeholder='Search products' aria-label='Search products' />
     <select (change)='onActiveFilter($any($event.target).value)' aria-label='Filter by status'>
       <option value='all'>All</option>
       <option value='true'>Active</option>
@@ -10,15 +10,16 @@
     <button type='button' (click)='reload()'>Refresh</button>
     <button type='button' (click)='exportCsv()'>Export CSV</button>
   </header>
-  <p *ngIf='loading'>Loading…</p>
-  <p class='err' *ngIf='error'>{{ error }}</p>
+  <p class='err' *ngIf='error()' role='alert'>{{ error() }}</p>
   <app-bulk-actions [ids]='selectedIds' (remove)='removeSelected($event)'></app-bulk-actions>
-  <table *ngIf='!loading'>
+  <p *ngIf='loading()'>Loading…</p>
+  <table *ngIf='!loading()' aria-label='Products'>
     <thead>
       <tr><th></th><th>ID</th><th>Name</th><th>SKU</th><th>Price</th><th>Stock</th><th>Active</th><th></th></tr>
     </thead>
     <tbody>
-      <tr *ngFor='let p of products; trackBy: trackById' [class.low-stock]='p.stock < 5'>
+      <tr *ngFor='let p of products(); trackBy: trackById' [class.low-stock]='p.stock < 5'>
+        <td><input type='checkbox' [checked]='selectedIds.includes(p.id)' (change)='toggleSelect(p.id)' /></td>
         <td>{{ p.id }}</td>
         <td><a [routerLink]="['/products', p.id]">{{ p.name }}</a></td>
         <td>{{ p.sku || '—' }}</td>
@@ -32,8 +33,8 @@
       </tr>
     </tbody>
   </table>
-  <p class='empty' *ngIf='!loading && products.length === 0 && !filter'>No products yet. Create the first one.</p>
-  <p class='empty' *ngIf='!loading && products.length === 0 && filter'>No products match “{{ filter }}”.</p>
+  <p class='empty' *ngIf='!loading() && products().length === 0 && !searchTerm()'>No products yet. Create the first one.</p>
+  <p class='empty' *ngIf='!loading() && products().length === 0 && searchTerm()'>No products match “{{ searchTerm() }}”.</p>
   <app-product-import (imported)='onImported($event)'></app-product-import>
   <app-product-form [product]='selected' (save)='onSave($event)' (cancel)='clearSelection()'></app-product-form>
 </section>
