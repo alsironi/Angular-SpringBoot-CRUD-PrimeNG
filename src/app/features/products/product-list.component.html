@@ -1,24 +1,32 @@
 <section class='products' aria-labelledby='products-title'>
   <header>
     <h2 id='products-title'>Products ({{ count() }})</h2>
-    <input [value]='searchTerm()' (input)='onSearch($any($event.target).value)' placeholder='Search products' aria-label='Search products' />
+    <input pInputText [value]='searchTerm()' (input)='onSearch($any($event.target).value)' placeholder='Search products' aria-label='Search products' />
     <select (change)='onActiveFilter($any($event.target).value)' aria-label='Filter by status'>
       <option value='all'>All</option>
       <option value='true'>Active</option>
       <option value='false'>Inactive</option>
     </select>
-    <button type='button' (click)='reload()'>Refresh</button>
-    <button type='button' (click)='exportCsv()'>Export CSV</button>
+    <button pButton type='button' label='Refresh' icon='pi pi-refresh' (click)='reload()'></button>
+    <button pButton type='button' label='Export' icon='pi pi-download' class='p-button-secondary' (click)='exportCsv()'></button>
   </header>
   <p class='err' *ngIf='error()' role='alert'>{{ error() }}</p>
   <app-bulk-actions [ids]='selectedIds' (remove)='removeSelected($event)'></app-bulk-actions>
-  <p *ngIf='loading()'>Loading…</p>
-  <table *ngIf='!loading()' aria-label='Products'>
-    <thead>
-      <tr><th></th><th>ID</th><th>Name</th><th>SKU</th><th>Price</th><th>Stock</th><th>Active</th><th></th></tr>
-    </thead>
-    <tbody>
-      <tr *ngFor='let p of products(); trackBy: trackById' [class.low-stock]='p.stock < 5'>
+  <p-table [value]='products()' [loading]='loading()' [paginator]='true' [rows]='10' [rowsPerPageOptions]='[5,10,25]' sortMode='single' dataKey='id' ariaLabel='Products table'>
+    <ng-template pTemplate='header'>
+      <tr>
+        <th></th>
+        <th pSortableColumn='id'>ID <p-sortIcon field='id'></p-sortIcon></th>
+        <th pSortableColumn='name'>Name <p-sortIcon field='name'></p-sortIcon></th>
+        <th pSortableColumn='sku'>SKU</th>
+        <th pSortableColumn='price'>Price <p-sortIcon field='price'></p-sortIcon></th>
+        <th pSortableColumn='stock'>Stock</th>
+        <th pSortableColumn='active'>Active</th>
+        <th>Actions</th>
+      </tr>
+    </ng-template>
+    <ng-template pTemplate='body' let-p>
+      <tr [class.low-stock]='p.stock < 5'>
         <td><input type='checkbox' [checked]='selectedIds.includes(p.id)' (change)='toggleSelect(p.id)' /></td>
         <td>{{ p.id }}</td>
         <td><a [routerLink]="['/products', p.id]">{{ p.name }}</a></td>
@@ -27,14 +35,15 @@
         <td>{{ p.stock }}</td>
         <td>{{ p.active ? 'Yes' : 'No' }}</td>
         <td>
-          <button type='button' (click)='edit(p)'>Edit</button>
-          <button type='button' *ngIf="permissions.can('delete')" (click)='remove(p.id)'>Delete</button>
+          <button pButton type='button' class='p-button-text' icon='pi pi-pencil' (click)='edit(p)'></button>
+          <button pButton type='button' class='p-button-text p-button-danger' icon='pi pi-trash' *ngIf="permissions.can('delete')" (click)='remove(p.id)'></button>
         </td>
       </tr>
-    </tbody>
-  </table>
-  <p class='empty' *ngIf='!loading() && products().length === 0 && !searchTerm()'>No products yet. Create the first one.</p>
-  <p class='empty' *ngIf='!loading() && products().length === 0 && searchTerm()'>No products match “{{ searchTerm() }}”.</p>
+    </ng-template>
+    <ng-template pTemplate='emptymessage'>
+      <tr><td colspan='8'>No products found</td></tr>
+    </ng-template>
+  </p-table>
   <app-product-import (imported)='onImported($event)'></app-product-import>
   <app-product-form [product]='selected' (save)='onSave($event)' (cancel)='clearSelection()'></app-product-form>
 </section>

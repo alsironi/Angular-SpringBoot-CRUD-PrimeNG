@@ -12,6 +12,9 @@ import { EurPricePipe } from '../../shared/pipes/eur-price.pipe';
 import { confirmAction } from '../../shared/utils/confirm.util';
 import { downloadCsv, toCsv } from '../../shared/utils/csv.util';
 import { toUserMessage } from '../../shared/utils/error-message.util';
+import { TableModule } from 'primeng/table';
+import { ButtonModule } from 'primeng/button';
+import { InputTextModule } from 'primeng/inputtext';
 import { BulkActionsComponent } from './bulk-actions.component';
 import { ProductFormComponent } from './product-form.component';
 import { ProductImportComponent } from './product-import.component';
@@ -26,7 +29,7 @@ import {
 @Component({
   selector: 'app-product-list',
   standalone: true,
-  imports: [CommonModule, FormsModule, RouterLink, EurPricePipe, ProductFormComponent, ProductImportComponent, BulkActionsComponent],
+  imports: [CommonModule, FormsModule, RouterLink, EurPricePipe, ProductFormComponent, ProductImportComponent, BulkActionsComponent, TableModule, ButtonModule, InputTextModule],
   templateUrl: './product-list.component.html',
   styleUrls: ['./product-list.component.css'],
   changeDetection: ChangeDetectionStrategy.OnPush
