@@ -15,14 +15,14 @@
   <p-table [value]='products()' [loading]='loading()' [paginator]='true' [rows]='10' [rowsPerPageOptions]='[5,10,25]' sortMode='single' dataKey='id' ariaLabel='Products table'>
     <ng-template pTemplate='header'>
       <tr>
-        <th></th>
+        <th scope='col'><span class='sr-only'>Select</span></th>
         <th pSortableColumn='id'>ID <p-sortIcon field='id'></p-sortIcon></th>
         <th pSortableColumn='name'>Name <p-sortIcon field='name'></p-sortIcon></th>
         <th pSortableColumn='sku'>SKU</th>
         <th pSortableColumn='price'>Price <p-sortIcon field='price'></p-sortIcon></th>
         <th pSortableColumn='stock'>Stock</th>
         <th pSortableColumn='active'>Active</th>
-        <th>Actions</th>
+        <th scope='col'>Actions</th>
       </tr>
     </ng-template>
     <ng-template pTemplate='body' let-p>
