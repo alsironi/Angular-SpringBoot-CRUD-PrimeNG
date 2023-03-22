@@ -21,6 +21,7 @@ import { ProductImportComponent } from './product-import.component';
 import {
   errorSignal,
   loadingSignal,
+  activeCount,
   productCount,
   productsSignal,
   querySignal
@@ -39,6 +40,7 @@ export class ProductListComponent implements OnInit, OnDestroy {
   readonly loading = loadingSignal;
   readonly error = errorSignal;
   readonly count = productCount;
+  readonly active = activeCount;
   readonly searchTerm = computed(() => querySignal());
   saving = false;
   selected: Product | null = null;

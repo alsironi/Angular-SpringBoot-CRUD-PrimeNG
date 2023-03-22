@@ -1,6 +1,6 @@
 <section class='products' aria-labelledby='products-title'>
   <header>
-    <h2 id='products-title'>Products ({{ count() }})</h2>
+    <h2 id='products-title'>Products ({{ count() }}) · active {{ active() }}</h2>
     <input pInputText [value]='searchTerm()' (input)='onSearch($any($event.target).value)' placeholder='Search products' aria-label='Search products' />
     <select (change)='onActiveFilter($any($event.target).value)' aria-label='Filter by status'>
       <option value='all'>All</option>
