@@ -9,5 +9,6 @@ export interface Product {
   sku?: string;
   createdAt?: string;
   updatedAt?: string;
+  deletedAt?: string | null;
 }
 export type ProductPayload = Omit<Product, 'id' | 'createdAt' | 'updatedAt'>;
