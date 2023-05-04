@@ -24,7 +24,8 @@ import {
   activeCount,
   productCount,
   productsSignal,
-  querySignal
+  querySignal,
+  visibleProducts
 } from './product.state';
 
 @Component({
@@ -36,7 +37,7 @@ import {
   changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class ProductListComponent implements OnInit, OnDestroy {
-  readonly products = productsSignal;
+  readonly products = visibleProducts;
   readonly loading = loadingSignal;
   readonly error = errorSignal;
   readonly count = productCount;
