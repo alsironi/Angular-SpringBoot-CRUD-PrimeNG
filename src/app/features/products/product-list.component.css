@@ -6,3 +6,6 @@ header{display:flex;justify-content:space-between;align-items:center}.err{color:
 tr.low-stock{background:#fff7ed}
 thead th{position:sticky;top:0;background:#f0f4f8;z-index:1}
 .empty{color:#627d98;padding:1rem 0;font-style:italic}
+:host ::ng-deep .p-datatable{background:#fff;border-radius:8px}
+:host ::ng-deep .p-datatable .p-datatable-tbody > tr > td{vertical-align:middle}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}
