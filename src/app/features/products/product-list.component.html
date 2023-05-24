@@ -26,7 +26,7 @@
       </tr>
     </ng-template>
     <ng-template pTemplate='body' let-p>
-      <tr [class.low-stock]='p.stock < 5'>
+      <tr [class.low-stock]='p.stock < lowStockThreshold'>
         <td><input type='checkbox' [checked]='selectedIds.includes(p.id)' (change)='toggleSelect(p.id)' /></td>
         <td>{{ p.id }}</td>
         <td><a [routerLink]="['/products', p.id]">{{ p.name }}</a></td>

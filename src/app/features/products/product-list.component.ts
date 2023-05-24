@@ -15,6 +15,7 @@ import { toUserMessage } from '../../shared/utils/error-message.util';
 import { TableModule } from 'primeng/table';
 import { ButtonModule } from 'primeng/button';
 import { InputTextModule } from 'primeng/inputtext';
+import { LOW_STOCK_THRESHOLD } from './product.constants';
 import { BulkActionsComponent } from './bulk-actions.component';
 import { ProductFormComponent } from './product-form.component';
 import { ProductImportComponent } from './product-import.component';
@@ -47,6 +48,7 @@ export class ProductListComponent implements OnInit, OnDestroy {
   selected: Product | null = null;
   activeFilter: boolean | null = null;
   selectedIds: number[] = [];
+  readonly lowStockThreshold = LOW_STOCK_THRESHOLD;
 
   private readonly search$ = new Subject<string>();
   private readonly destroy$ = new Subject<void>();
