@@ -2,6 +2,7 @@
   <header>
     <h2 id='products-title'>Products ({{ count() }}) · active {{ active() }}</h2>
     <input pInputText [value]='searchTerm()' (input)='onSearch($any($event.target).value)' placeholder='Search products' aria-label='Search products' />
+    <input pInputText (input)='onCategory($any($event.target).value)' placeholder='Filter category' aria-label='Filter category' />
     <select (change)='onActiveFilter($any($event.target).value)' aria-label='Filter by status'>
       <option value='all'>All</option>
       <option value='true'>Active</option>

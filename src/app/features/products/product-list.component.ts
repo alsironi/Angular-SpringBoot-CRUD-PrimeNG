@@ -26,7 +26,9 @@ import {
   productCount,
   productsSignal,
   querySignal,
-  visibleProducts
+  visibleProducts,
+  categoryFilter,
+  filteredByCategory
 } from './product.state';
 
 @Component({
@@ -38,7 +40,7 @@ import {
   changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class ProductListComponent implements OnInit, OnDestroy {
-  readonly products = visibleProducts;
+  readonly products = filteredByCategory;
   readonly loading = loadingSignal;
   readonly error = errorSignal;
   readonly count = productCount;
@@ -83,6 +85,7 @@ export class ProductListComponent implements OnInit, OnDestroy {
 
   trackById(_: number, p: Product): number { return p.id; }
   onSearch(term: string): void { this.search$.next(term); }
+  onCategory(term: string): void { categoryFilter.set(term); }
   onActiveFilter(value: string): void {
     this.activeFilter = value === 'all' ? null : value === 'true';
     this.reload();
