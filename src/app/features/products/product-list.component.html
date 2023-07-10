@@ -20,6 +20,7 @@
         <th pSortableColumn='id'>ID <p-sortIcon field='id'></p-sortIcon></th>
         <th pSortableColumn='name'>Name <p-sortIcon field='name'></p-sortIcon></th>
         <th pSortableColumn='sku'>SKU</th>
+        <th pSortableColumn='category'>Category</th>
         <th pSortableColumn='price'>Price <p-sortIcon field='price'></p-sortIcon></th>
         <th pSortableColumn='stock'>Stock</th>
         <th pSortableColumn='active'>Active</th>
@@ -32,6 +33,7 @@
         <td>{{ p.id }}</td>
         <td><a [routerLink]="['/products', p.id]">{{ p.name }}</a></td>
         <td>{{ p.sku || '—' }}</td>
+        <td>{{ p.category || '—' }}</td>
         <td>{{ p.price | eurPrice }}</td>
         <td>{{ p.stock }}</td>
         <td>{{ p.active ? 'Yes' : 'No' }}</td>
@@ -42,7 +44,7 @@
       </tr>
     </ng-template>
     <ng-template pTemplate='emptymessage'>
-      <tr><td colspan='8'>No products found</td></tr>
+      <tr><td colspan='9'>No products found</td></tr>
     </ng-template>
   </p-table>
   <app-product-import (imported)='onImported($event)'></app-product-import>
