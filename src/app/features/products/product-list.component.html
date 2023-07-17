@@ -8,7 +8,7 @@
       <option value='true'>Active</option>
       <option value='false'>Inactive</option>
     </select>
-    <button pButton type='button' label='Refresh' icon='pi pi-refresh' (click)='reload()'></button>
+    <button pButton type='button' label='Refresh' icon='pi pi-refresh' (click)='reload()' [attr.aria-busy]='loading()'></button>
     <button pButton type='button' label='Export' icon='pi pi-download' class='p-button-secondary' (click)='exportCsv()'></button>
   </header>
   <p class='err' *ngIf='error()' role='alert'>{{ error() }}</p>
