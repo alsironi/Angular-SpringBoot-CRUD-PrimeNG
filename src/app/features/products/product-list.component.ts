@@ -7,6 +7,7 @@ import { debounceTime, distinctUntilChanged, switchMap, takeUntil } from 'rxjs/o
 import { Product, ProductPayload } from '../../core/models/product.model';
 import { LoggerService } from '../../core/services/logger.service';
 import { PermissionService } from '../../core/services/permission.service';
+import { asProduct } from '../../core/mappers/product.mapper';
 import { ProductService } from '../../core/services/product.service';
 import { EurPricePipe } from '../../shared/pipes/eur-price.pipe';
 import { confirmAction } from '../../shared/utils/confirm.util';
@@ -73,7 +74,7 @@ export class ProductListComponent implements OnInit, OnDestroy {
       }),
       takeUntil(this.destroy$)
     ).subscribe({
-      next: (items) => { productsSignal.set(items); loadingSignal.set(false); },
+      next: (items) => { productsSignal.set(items.map(asProduct)); loadingSignal.set(false); },
       error: (err) => {
         errorSignal.set(toUserMessage(err));
         loadingSignal.set(false);
