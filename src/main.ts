@@ -3,7 +3,7 @@ import { bootstrapApplication } from '@angular/platform-browser';
 import { HttpClientModule, HTTP_INTERCEPTORS } from '@angular/common/http';
 import { provideRouter } from '@angular/router';
 import { AppComponent } from './app/app.component';
-import { AuthGuard } from './app/core/guards/auth.guard';
+import { authGuardFn } from './app/core/guards/auth.fn';
 import { HttpErrorInterceptor } from './app/core/interceptors/http-error.interceptor';
 import { JwtInterceptor } from './app/core/interceptors/jwt.interceptor';
 import { LoginComponent } from './app/features/auth/login.component';
@@ -17,8 +17,8 @@ bootstrapApplication(AppComponent, {
     { provide: HTTP_INTERCEPTORS, useClass: HttpErrorInterceptor, multi: true },
     provideRouter([
       { path: 'login', component: LoginComponent },
-      { path: '', component: ProductListComponent, canActivate: [AuthGuard] },
-      { path: 'products/:id', component: ProductDetailComponent, canActivate: [AuthGuard] },
+      { path: '', component: ProductListComponent, canActivate: [authGuardFn] },
+      { path: 'products/:id', component: ProductDetailComponent, canActivate: [authGuardFn] },
       { path: '**', redirectTo: '' }
     ])
   ]
