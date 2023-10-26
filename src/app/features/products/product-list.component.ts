@@ -17,6 +17,7 @@ import { TableModule } from 'primeng/table';
 import { ButtonModule } from 'primeng/button';
 import { InputTextModule } from 'primeng/inputtext';
 import { LOW_STOCK_THRESHOLD } from './product.constants';
+import { removeLocal } from './product-optimistic';
 import { BulkActionsComponent } from './bulk-actions.component';
 import { ProductFormComponent } from './product-form.component';
 import { ProductImportComponent } from './product-import.component';
@@ -127,9 +128,14 @@ export class ProductListComponent implements OnInit, OnDestroy {
   }
   remove(id: number): void {
     if (!confirmAction('Delete this product?')) return;
+    const previous = productsSignal();
+    productsSignal.set(removeLocal(previous, id));
     this.api.delete(id).subscribe({
       next: () => this.reload(),
-      error: (err) => errorSignal.set(toUserMessage(err))
+      error: (err) => {
+        productsSignal.set(previous);
+        errorSignal.set(toUserMessage(err));
+      }
     });
   }
   ngOnDestroy(): void { this.destroy$.next(); this.destroy$.complete(); }
