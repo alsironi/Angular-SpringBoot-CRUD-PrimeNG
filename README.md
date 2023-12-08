@@ -1,3 +1,8 @@
 # Angular Spring Boot CRUD + PrimeNG
 
-Angular **16** · Signals · PrimeNG DataTable
+## Current (Angular 16)
+
+- Signals / computed filters
+- PrimeNG DataTable (sort + pagination)
+- Optimistic deletes
+- Coverage target 88%
