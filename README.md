@@ -1,8 +1,3 @@
 # Angular Spring Boot CRUD + PrimeNG
 
-## Current (Angular 16)
-
-- Signals / computed filters
-- PrimeNG DataTable (sort + pagination)
-- Optimistic deletes
-- Coverage target 88%
+Angular **18** · Effects · DTOs · caching · CI
