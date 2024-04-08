@@ -18,6 +18,7 @@ import { ButtonModule } from 'primeng/button';
 import { InputTextModule } from 'primeng/inputtext';
 import { LOW_STOCK_THRESHOLD } from './product.constants';
 import { removeLocal } from './product-optimistic';
+import { registerProductTelemetry } from './product.effects';
 import { BulkActionsComponent } from './bulk-actions.component';
 import { ProductFormComponent } from './product-form.component';
 import { ProductImportComponent } from './product-import.component';
@@ -61,7 +62,9 @@ export class ProductListComponent implements OnInit, OnDestroy {
     private readonly api: ProductService,
     private readonly logger: LoggerService,
     readonly permissions: PermissionService
-  ) {}
+  ) {
+    registerProductTelemetry((line) => this.logger.debug(line));
+  }
 
   ngOnInit(): void {
     this.search$.pipe(
