@@ -35,4 +35,11 @@ export class ProductFormComponent implements OnChanges {
     this.save.emit(this.form.getRawValue());
     this.submitting = false;
   }
+
+  reset(): void {
+    this.form.reset({
+      name: '', description: '', price: 0, stock: 0, active: true, category: '', sku: ''
+    });
+  }
 }
+
