@@ -48,5 +48,5 @@
     </ng-template>
   </p-table>
   <app-product-import (imported)='onImported($event)'></app-product-import>
-  <app-product-form [product]='selected' (save)='onSave($event)' (cancel)='clearSelection()'></app-product-form>
+  <app-product-form #productForm [product]='selected' (save)='onSave($event); productForm.reset()' (cancel)='clearSelection(); productForm.reset()'></app-product-form>
 </section>
