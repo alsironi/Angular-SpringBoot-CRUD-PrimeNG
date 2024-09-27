@@ -8,6 +8,7 @@ import { Product, ProductPayload } from '../../core/models/product.model';
 import { LoggerService } from '../../core/services/logger.service';
 import { PermissionService } from '../../core/services/permission.service';
 import { asProduct } from '../../core/mappers/product.mapper';
+import { NotificationService } from '../../core/services/notification.service';
 import { ProductService } from '../../core/services/product.service';
 import { EurPricePipe } from '../../shared/pipes/eur-price.pipe';
 import { confirmAction } from '../../shared/utils/confirm.util';
@@ -61,6 +62,7 @@ export class ProductListComponent implements OnInit, OnDestroy {
   constructor(
     private readonly api: ProductService,
     private readonly logger: LoggerService,
+    private readonly notifications: NotificationService,
     readonly permissions: PermissionService
   ) {
     registerProductTelemetry((line) => this.logger.debug(line));
@@ -126,7 +128,11 @@ export class ProductListComponent implements OnInit, OnDestroy {
     const req$ = this.selected ? this.api.update(this.selected.id, payload) : this.api.create(payload);
     req$.subscribe({
       next: () => { this.saving = false; this.selected = null; this.reload(); },
-      error: (err) => { this.saving = false; errorSignal.set(toUserMessage(err)); }
+      error: (err) => {
+        this.saving = false;
+        errorSignal.set(toUserMessage(err));
+        this.notifications.error(toUserMessage(err));
+      }
     });
   }
   remove(id: number): void {
