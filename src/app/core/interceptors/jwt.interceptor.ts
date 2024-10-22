@@ -9,7 +9,7 @@ export class JwtInterceptor implements HttpInterceptor {
 
   intercept(req: HttpRequest<unknown>, next: HttpHandler): Observable<HttpEvent<unknown>> {
     const token = this.auth.token();
-    if (!token || req.url.includes('/auth/login')) {
+    if (!token || req.url.includes('/auth/login') || req.url.includes('/auth/refresh')) {
       return next.handle(req);
     }
     return next.handle(req.clone({ setHeaders: { Authorization: `Bearer ${token}` } }));
