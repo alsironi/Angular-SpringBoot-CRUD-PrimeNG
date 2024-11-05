@@ -20,6 +20,7 @@ import { InputTextModule } from 'primeng/inputtext';
 import { LOW_STOCK_THRESHOLD } from './product.constants';
 import { removeLocal } from './product-optimistic';
 import { registerProductTelemetry } from './product.effects';
+import { ProductStore } from './product.store';
 import { BulkActionsComponent } from './bulk-actions.component';
 import { ProductFormComponent } from './product-form.component';
 import { ProductImportComponent } from './product-import.component';
@@ -63,6 +64,7 @@ export class ProductListComponent implements OnInit, OnDestroy {
     private readonly api: ProductService,
     private readonly logger: LoggerService,
     private readonly notifications: NotificationService,
+    private readonly store: ProductStore,
     readonly permissions: PermissionService
   ) {
     registerProductTelemetry((line) => this.logger.debug(line));
@@ -80,7 +82,11 @@ export class ProductListComponent implements OnInit, OnDestroy {
       }),
       takeUntil(this.destroy$)
     ).subscribe({
-      next: (items) => { productsSignal.set(items.map(asProduct)); loadingSignal.set(false); },
+      next: (items) => {
+        const mapped = items.map(asProduct);
+        this.store.setAll(mapped);
+        loadingSignal.set(false);
+      },
       error: (err) => {
         errorSignal.set(toUserMessage(err));
         loadingSignal.set(false);
