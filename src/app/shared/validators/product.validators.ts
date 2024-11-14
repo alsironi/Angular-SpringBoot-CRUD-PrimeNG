@@ -6,6 +6,10 @@ export function priceNotNegative(): ValidatorFn {
 }
 
 export function stockInteger(): ValidatorFn {
-  return (control: AbstractControl): ValidationErrors | null =>
-    !Number.isInteger(Number(control.value)) ? { stockInteger: true } : null;
+  return (control: AbstractControl): ValidationErrors | null => {
+    if (control.value === '' || control.value === null || control.value === undefined) {
+      return { stockInteger: true };
+    }
+    return !Number.isInteger(Number(control.value)) ? { stockInteger: true } : null;
+  };
 }
