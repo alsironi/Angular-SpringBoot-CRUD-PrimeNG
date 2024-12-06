@@ -1,3 +1,9 @@
 # Angular Spring Boot CRUD + PrimeNG
 
-Angular **18** · Effects · DTOs · caching · CI
+## Current (Angular 18)
+
+- ProductDto mapper
+- CacheService + invalidation
+- effect() search telemetry
+- Typed reactive forms
+- Coverage target 90%
