@@ -133,7 +133,12 @@ export class ProductListComponent implements OnInit, OnDestroy {
     this.saving = true;
     const req$ = this.selected ? this.api.update(this.selected.id, payload) : this.api.create(payload);
     req$.subscribe({
-      next: () => { this.saving = false; this.selected = null; this.reload(); },
+      next: () => {
+        this.saving = false;
+        this.selected = null;
+        this.notifications.success(this.selected ? 'Product updated' : 'Product created');
+        this.reload();
+      },
       error: (err) => {
         this.saving = false;
         errorSignal.set(toUserMessage(err));
@@ -146,10 +151,14 @@ export class ProductListComponent implements OnInit, OnDestroy {
     const previous = productsSignal();
     productsSignal.set(removeLocal(previous, id));
     this.api.delete(id).subscribe({
-      next: () => this.reload(),
+      next: () => {
+        this.notifications.success('Product deleted');
+        this.reload();
+      },
       error: (err) => {
         productsSignal.set(previous);
         errorSignal.set(toUserMessage(err));
+        this.notifications.error(toUserMessage(err));
       }
     });
   }
