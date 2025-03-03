@@ -131,12 +131,13 @@ export class ProductListComponent implements OnInit, OnDestroy {
   onSave(payload: ProductPayload): void {
     if (this.saving) return;
     this.saving = true;
+    const editing = !!this.selected;
     const req$ = this.selected ? this.api.update(this.selected.id, payload) : this.api.create(payload);
     req$.subscribe({
       next: () => {
         this.saving = false;
         this.selected = null;
-        this.notifications.success(this.selected ? 'Product updated' : 'Product created');
+        this.notifications.success(editing ? 'Product updated' : 'Product created');
         this.reload();
       },
       error: (err) => {
