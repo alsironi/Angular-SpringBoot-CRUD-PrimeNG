@@ -1,7 +1,6 @@
 import { CommonModule } from '@angular/common';
-import { RouterLink } from '@angular/router';
-import { ChangeDetectionStrategy, Component, OnDestroy, OnInit } from '@angular/core';
-import { ActivatedRoute } from '@angular/router';
+import { ChangeDetectionStrategy, Component, OnDestroy, OnInit, inject } from '@angular/core';
+import { ActivatedRoute, RouterLink } from '@angular/router';
 import { Subject } from 'rxjs';
 import { takeUntil } from 'rxjs/operators';
 import { Product } from '../../core/models/product.model';
@@ -17,12 +16,13 @@ import { formatDisplayDate } from '../../shared/utils/date.util';
   changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class ProductDetailComponent implements OnInit, OnDestroy {
+  private readonly route = inject(ActivatedRoute);
+  private readonly api = inject(ProductService);
+  private readonly destroy$ = new Subject<void>();
+
   product?: Product;
   error = '';
   formatDate = formatDisplayDate;
-  private readonly destroy$ = new Subject<void>();
-
-  constructor(private readonly route: ActivatedRoute, private readonly api: ProductService) {}
 
   ngOnInit(): void {
     const id = Number(this.route.snapshot.paramMap.get('id'));
