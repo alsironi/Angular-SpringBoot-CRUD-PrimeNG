@@ -1,6 +1,9 @@
 <p-toast position='top-right'></p-toast>
 <main class='shell' role='main'>
-  <h1>{{ title }}</h1>
+  <header class='topbar'>
+    <h1>{{ title }}</h1>
+    <button *ngIf='isLoggedIn$ | async' pButton type='button' label='Logout' class='p-button-text' (click)='logout()'></button>
+  </header>
   <router-outlet></router-outlet>
   <footer>API: {{ apiBaseUrl }}</footer>
 </main>
