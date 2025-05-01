@@ -4,14 +4,13 @@ import { Router, RouterOutlet } from '@angular/router';
 import { MessageService } from 'primeng/api';
 import { ToastModule } from 'primeng/toast';
 import { ButtonModule } from 'primeng/button';
-import { AsyncPipe } from '@angular/common';
 import { environment } from '../environments/environment';
 import { AuthService } from './core/services/auth.service';
 
 @Component({
   selector: 'app-root',
   standalone: true,
-  imports: [RouterOutlet, ToastModule, ButtonModule, AsyncPipe],
+  imports: [CommonModule, RouterOutlet, ToastModule, ButtonModule],
   providers: [MessageService],
   templateUrl: './app.component.html',
   styleUrls: ['./app.component.css']
