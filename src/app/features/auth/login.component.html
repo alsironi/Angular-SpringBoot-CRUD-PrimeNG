@@ -3,5 +3,5 @@
   <input name='username' [(ngModel)]='username' placeholder='Username' required />
   <input name='password' type='password' [(ngModel)]='password' placeholder='Password' required />
   <p class='err' *ngIf='error'>{{ error }}</p>
-  <button type='submit'>Login</button>
+  <button type='submit' [disabled]='submitting'>{{ submitting ? 'Signing in…' : 'Login' }}</button>
 </form>

@@ -20,14 +20,19 @@ export class LoginComponent {
   username = '';
   password = '';
   error = '';
+  submitting = false;
 
   submit(): void {
+    if (this.submitting) return;
+    this.submitting = true;
     this.auth.login(this.username, this.password).subscribe({
       next: () => {
+        this.submitting = false;
         this.notifications.success('Signed in');
         this.router.navigateByUrl('/');
       },
       error: () => {
+        this.submitting = false;
         this.error = 'Invalid credentials';
         this.notifications.error('Invalid credentials');
       }
