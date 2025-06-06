@@ -60,4 +60,9 @@ export class ProductService {
   deleteMany(ids: number[]): Observable<void[]> {
     return forkJoin(ids.map((id) => this.delete(id)));
   }
+
+  healthCheck(): Observable<string> {
+    return this.http.get(`${this.url}/health`, { responseType: 'text' });
+  }
 }
+
