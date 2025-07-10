@@ -1,5 +1,5 @@
 import { FormControl, FormGroup, Validators } from '@angular/forms';
-import { priceNotNegative, stockInteger } from '../../shared/validators/product.validators';
+import { priceNotNegative, skuPattern, stockInteger } from '../../shared/validators/product.validators';
 
 export type ProductFormGroup = FormGroup<{
   name: FormControl<string>;
@@ -19,6 +19,6 @@ export function createProductForm(): ProductFormGroup {
     stock: new FormControl(0, { nonNullable: true, validators: [Validators.required, stockInteger()] }),
     active: new FormControl(true, { nonNullable: true }),
     category: new FormControl('', { nonNullable: true }),
-    sku: new FormControl('', { nonNullable: true })
+    sku: new FormControl('', { nonNullable: true, validators: [skuPattern()] })
   });
 }
