@@ -13,7 +13,7 @@
   </header>
   <p class='err' *ngIf='error()' role='alert'>{{ error() }}</p>
   <app-bulk-actions [ids]='selectedIds' (remove)='removeSelected($event)'></app-bulk-actions>
-  <p-table [value]='products()' [loading]='loading()' [paginator]='true' [rows]='10' [rowsPerPageOptions]='[5,10,25]' sortMode='single' dataKey='id' ariaLabel='Products table'>
+  <p-table [value]='products()' [loading]='loading()' [paginator]='true' [rows]='pageSize' [rowsPerPageOptions]='pageSizeOptions' sortMode='single' dataKey='id' ariaLabel='Products table'>
     <ng-template pTemplate='header'>
       <tr>
         <th scope='col'><span class='sr-only'>Select</span></th>
