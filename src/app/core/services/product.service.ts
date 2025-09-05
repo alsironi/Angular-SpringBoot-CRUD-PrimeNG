@@ -64,5 +64,13 @@ export class ProductService {
   healthCheck(): Observable<string> {
     return this.http.get(`${this.url}/health`, { responseType: 'text' });
   }
+
+  softDelete(id: number): Observable<Product> {
+    return this.http.post<ProductDto>(`${this.url}/${id}/soft-delete`, {}).pipe(
+      map(toProduct),
+      tap(() => this.cache.invalidatePrefix('products:'))
+    );
+  }
 }
+
 
