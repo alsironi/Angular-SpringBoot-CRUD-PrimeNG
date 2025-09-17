@@ -153,15 +153,23 @@ export class ProductListComponent implements OnInit, OnDestroy {
     if (!confirmAction('Delete this product?')) return;
     const previous = productsSignal();
     productsSignal.set(removeLocal(previous, id));
-    this.api.delete(id).subscribe({
+    this.api.softDelete(id).subscribe({
       next: () => {
-        this.notifications.success('Product deleted');
+        this.notifications.success('Product archived');
         this.reload();
       },
-      error: (err) => {
-        productsSignal.set(previous);
-        errorSignal.set(toUserMessage(err));
-        this.notifications.error(toUserMessage(err));
+      error: () => {
+        this.api.delete(id).subscribe({
+          next: () => {
+            this.notifications.success('Product deleted');
+            this.reload();
+          },
+          error: (err) => {
+            productsSignal.set(previous);
+            errorSignal.set(toUserMessage(err));
+            this.notifications.error(toUserMessage(err));
+          }
+        });
       }
     });
   }
