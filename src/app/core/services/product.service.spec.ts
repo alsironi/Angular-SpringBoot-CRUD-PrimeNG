@@ -36,4 +36,11 @@ describe('ProductService', () => {
     expect(req.request.method).toBe('DELETE');
     req.flush(null);
   });
+})
+  it('checks API health', () => {
+    service.healthCheck().subscribe((body) => expect(body).toBe('OK'));
+    const req = http.expectOne(`${environment.apiBaseUrl}/products/health`);
+    expect(req.request.method).toBe('GET');
+    req.flush('OK');
+  });
 });
