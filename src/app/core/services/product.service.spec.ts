@@ -43,4 +43,11 @@ describe('ProductService', () => {
     expect(req.request.method).toBe('GET');
     req.flush('OK');
   });
+})
+  it('soft-deletes a product', () => {
+    service.softDelete(1).subscribe((p) => expect(p.id).toBe(1));
+    const req = http.expectOne(`${environment.apiBaseUrl}/products/1/soft-delete`);
+    expect(req.request.method).toBe('POST');
+    req.flush({ id: 1, name: 'Desk', description: '', price: 120, stock: 3, active: false, deleted_at: '2025-01-01' });
+  });
 });
