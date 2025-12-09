@@ -1,3 +1,14 @@
 # Angular Spring Boot CRUD + PrimeNG
 
-Angular **19** · Toast · inject · coverage 92%
+Long-running Angular client for Spring Boot REST APIs (Angular 10 → 19).
+
+## Current (Angular 19)
+
+- PrimeNG Toast notifications
+- inject() across auth/detail flows
+- Soft-delete with hard-delete fallback
+- Coverage target **92%**
+
+```bash
+npm install && npm start
+```
