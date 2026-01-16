@@ -8,7 +8,7 @@ export class JwtInterceptor implements HttpInterceptor {
   constructor(private readonly auth: AuthService) {}
 
   intercept(req: HttpRequest<unknown>, next: HttpHandler): Observable<HttpEvent<unknown>> {
-    const token = this.auth.token();
+    const token = this.auth.token()?.trim();
     if (!token || req.url.includes('/auth/login') || req.url.includes('/auth/refresh')) {
       return next.handle(req);
     }
