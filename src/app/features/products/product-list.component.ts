@@ -14,6 +14,7 @@ import { EurPricePipe } from '../../shared/pipes/eur-price.pipe';
 import { confirmAction } from '../../shared/utils/confirm.util';
 import { downloadCsv, toCsv } from '../../shared/utils/csv.util';
 import { toUserMessage } from '../../shared/utils/error-message.util';
+import { withTransientRetry } from '../../shared/utils/retry.util';
 import { TableModule } from 'primeng/table';
 import { ButtonModule } from 'primeng/button';
 import { InputTextModule } from 'primeng/inputtext';
@@ -80,7 +81,7 @@ export class ProductListComponent implements OnInit, OnDestroy {
         loadingSignal.set(true);
         errorSignal.set('');
         querySignal.set(term);
-        return this.api.getAll(term, this.activeFilter);
+        return withTransientRetry(this.api.getAll(term, this.activeFilter));
       }),
       takeUntil(this.destroy$)
     ).subscribe({
