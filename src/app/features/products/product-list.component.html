@@ -44,7 +44,7 @@
       </tr>
     </ng-template>
     <ng-template pTemplate='emptymessage'>
-      <tr><td colspan='9'>No products found</td></tr>
+      <tr><td colspan='9'>{{ searchTerm() ? 'No products match your filters' : 'No products found' }}</td></tr>
     </ng-template>
   </p-table>
   <app-product-import (imported)='onImported($event)'></app-product-import>
