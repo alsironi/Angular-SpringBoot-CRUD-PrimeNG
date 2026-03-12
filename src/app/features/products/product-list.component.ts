@@ -15,6 +15,7 @@ import { confirmAction } from '../../shared/utils/confirm.util';
 import { downloadCsv, toCsv } from '../../shared/utils/csv.util';
 import { toUserMessage } from '../../shared/utils/error-message.util';
 import { withTransientRetry } from '../../shared/utils/retry.util';
+import { toggleId } from '../../shared/utils/selection.util';
 import { TableModule } from 'primeng/table';
 import { ButtonModule } from 'primeng/button';
 import { InputTextModule } from 'primeng/inputtext';
@@ -111,9 +112,7 @@ export class ProductListComponent implements OnInit, OnDestroy {
   clearSelection(): void { this.selected = null; }
   exportCsv(): void { downloadCsv('products.csv', toCsv(this.products() as unknown as Record<string, unknown>[])); }
   toggleSelect(id: number): void {
-    this.selectedIds = this.selectedIds.includes(id)
-      ? this.selectedIds.filter((x) => x !== id)
-      : [...this.selectedIds, id];
+    this.selectedIds = toggleId(this.selectedIds, id);
   }
   removeSelected(ids: number[]): void {
     this.api.deleteMany(ids).subscribe({
