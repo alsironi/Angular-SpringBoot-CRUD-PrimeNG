@@ -108,6 +108,12 @@ export class ProductListComponent implements OnInit, OnDestroy {
     this.reload();
   }
   reload(): void { this.search$.next(querySignal()); }
+
+  clearFilters(): void {
+    this.activeFilter = null;
+    categoryFilter.set('');
+    this.onSearch('');
+  }
   edit(product: Product): void { this.selected = product; }
   clearSelection(): void { this.selected = null; }
   exportCsv(): void { downloadCsv('products.csv', toCsv(this.products() as unknown as Record<string, unknown>[])); }

@@ -10,6 +10,7 @@
     </select>
     <button pButton type='button' label='Refresh' icon='pi pi-refresh' (click)='reload()' [attr.aria-busy]='loading()'></button>
     <button pButton type='button' label='Export' icon='pi pi-download' class='p-button-secondary' (click)='exportCsv()'></button>
+    <button pButton type='button' label='Clear filters' class='p-button-text' (click)='clearFilters()'></button>
   </header>
   <p class='err' *ngIf='error()' role='alert'>{{ error() }}</p>
   <app-bulk-actions [ids]='selectedIds' (remove)='removeSelected($event)'></app-bulk-actions>
