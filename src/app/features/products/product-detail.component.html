@@ -1,4 +1,5 @@
 <a routerLink='/'>← Back to products</a>
+<p *ngIf='loading'>Loading product…</p>
 <article *ngIf='product' class='detail'>
   <h2>{{ product.name }}</h2>
   <p>{{ product.description || 'No description' }}</p>

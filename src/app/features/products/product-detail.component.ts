@@ -22,13 +22,14 @@ export class ProductDetailComponent implements OnInit, OnDestroy {
 
   product?: Product;
   error = '';
+  loading = true;
   formatDate = formatDisplayDate;
 
   ngOnInit(): void {
     const id = Number(this.route.snapshot.paramMap.get('id'));
     this.api.getById(id).pipe(takeUntil(this.destroy$)).subscribe({
-      next: (product) => (this.product = product),
-      error: () => (this.error = 'Product not found')
+      next: (product) => { this.product = product; this.loading = false; },
+      error: () => { this.error = 'Product not found'; this.loading = false; }
     });
   }
 
