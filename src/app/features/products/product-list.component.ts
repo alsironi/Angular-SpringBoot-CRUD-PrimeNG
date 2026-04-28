@@ -90,6 +90,7 @@ export class ProductListComponent implements OnInit, OnDestroy {
         const mapped = items.map(asProduct);
         this.store.setAll(mapped);
         loadingSignal.set(false);
+        this.logger.debug('product.reload.ok', { count: mapped.length });
       },
       error: (err) => {
         errorSignal.set(toUserMessage(err));
