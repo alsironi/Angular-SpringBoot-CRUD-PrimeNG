@@ -90,6 +90,8 @@ export class ProductListComponent implements OnInit, OnDestroy {
         const mapped = items.map(asProduct);
         this.store.setAll(mapped);
         loadingSignal.set(false);
+        const visible = new Set(mapped.map((item) => item.id));
+        this.selectedIds = this.selectedIds.filter((id) => visible.has(id));
         this.logger.debug('product.reload.ok', { count: mapped.length });
       },
       error: (err) => {
