@@ -12,7 +12,7 @@
     <button pButton type='button' label='Export' icon='pi pi-download' class='p-button-secondary' (click)='exportCsv()'></button>
     <button pButton type='button' label='Clear filters' class='p-button-text' (click)='clearFilters()'></button>
   </header>
-  <p class='err' *ngIf='error()' role='alert'>{{ error() }}</p>
+  <div aria-live='polite'><p class='err' *ngIf='error()' role='alert'>{{ error() }}</p></div>
   <app-bulk-actions [ids]='selectedIds' (remove)='removeSelected($event)'></app-bulk-actions>
   <p-table [value]='products()' [loading]='loading()' [paginator]='true' [rows]='pageSize' [rowsPerPageOptions]='pageSizeOptions' sortMode='single' dataKey='id' ariaLabel='Products table'>
     <ng-template pTemplate='header'>
