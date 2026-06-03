@@ -2,6 +2,7 @@ import { CommonModule } from '@angular/common';
 import { ChangeDetectionStrategy, Component, EventEmitter, Input, OnChanges, Output, SimpleChanges } from '@angular/core';
 import { ReactiveFormsModule } from '@angular/forms';
 import { Product, ProductPayload } from '../../core/models/product.model';
+import { createProductDraft } from './product.defaults';
 import { createProductForm } from './product.form';
 
 @Component({
@@ -37,9 +38,7 @@ export class ProductFormComponent implements OnChanges {
   }
 
   reset(): void {
-    this.form.reset({
-      name: '', description: '', price: 0, stock: 0, active: true, category: '', sku: ''
-    });
+    this.form.reset(createProductDraft());
   }
 }
 
