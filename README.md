@@ -2,11 +2,11 @@
 
 Long-running Angular client for Spring Boot REST APIs (Angular 10 → 19).
 
-## Current (Angular 19)
+## 2026 maintenance
 
-- PrimeNG Toast notifications
-- inject() across auth/detail flows
-- Soft-delete with hard-delete fallback
+- Retry on transient list failures
+- Selection helpers & filter clear
+- Soft-delete + Toast UX polish
 - Coverage target **92%**
 
 ```bash
