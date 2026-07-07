@@ -48,7 +48,10 @@ export class ProductService {
   }
 
   update(id: number, payload: ProductPayload): Observable<Product> {
-    return this.http.put<ProductDto>(`${this.url}/${id}`, toDtoPayload(payload)).pipe(map(toProduct));
+    return this.http.put<ProductDto>(`${this.url}/${id}`, toDtoPayload(payload)).pipe(
+      map(toProduct),
+      tap(() => this.cache.invalidatePrefix('products:'))
+    );
   }
 
   delete(id: number): Observable<void> {
