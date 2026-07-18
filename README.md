@@ -1,8 +1,8 @@
 # Angular Spring Boot CRUD + PrimeNG
 
-Long-running Angular client for Spring Boot REST APIs (Angular 10 → 19).
+Angular client for Spring Boot REST APIs (currently Angular 19).
 
-## 2026 maintenance
+## 2026 checklist
 
 - Retry on transient list failures
 - Selection helpers & filter clear
